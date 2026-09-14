@@ -4,12 +4,14 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://www.cacosteel.com",
+  trailingSlash: "always",
   integrations: [
     sitemap({
       filter: (page) => !page.endsWith("/legal"),
     }),
   ],
   redirects: {
-    "/legal": "/terms",
+    "/aboutus": "/about/",
+    "/legal": "/terms/",
   },
 });
