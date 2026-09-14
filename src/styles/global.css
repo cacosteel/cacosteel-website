@@ -374,7 +374,7 @@ nav a:hover::after{
     min-height: 100vh;
     background:
         linear-gradient(rgba(11,31,58,.72), rgba(11,31,58,.72)),
-        url("/images/home/hero.jpg");
+        url("/images/home/steelfactory.jpg");
     background-size: cover;
     background-position: center;
     display: flex;
@@ -534,10 +534,21 @@ nav a:hover::after{
 .product-card{
     background:white;
     border-radius:12px;
-    padding:35px;
+    overflow:hidden;
     border-top:5px solid #F58220;
     box-shadow:0 10px 25px rgba(0,0,0,.08);
     transition:.3s;
+}
+
+.product-card img{
+    display:block;
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.product-content{
+    padding:30px 35px 35px;
 }
 
 .product-card:hover{
@@ -1112,6 +1123,41 @@ nav a:hover::after{
 
 }
 
+.contact-item address,
+.footer address{
+
+    font-style:normal;
+
+}
+
+.map-text-link{
+
+    display:inline-block;
+
+    margin-top:8px;
+
+    color:var(--secondary);
+
+    font-weight:700;
+
+}
+
+.map-text-link:hover{
+
+    color:var(--primary);
+
+}
+
+.appointment-note{
+
+    margin-top:14px;
+
+    color:var(--text-light);
+
+    font-size:14px;
+
+}
+
 .contact-form{
 
     display:grid;
@@ -1148,6 +1194,87 @@ nav a:hover::after{
     .contact-grid{
 
         grid-template-columns:1fr;
+
+    }
+
+}
+
+.location-section{
+
+    padding:0 0 110px;
+
+}
+
+.location-heading{
+
+    display:flex;
+
+    align-items:end;
+
+    justify-content:space-between;
+
+    gap:30px;
+
+    margin-bottom:30px;
+
+}
+
+.location-heading h2{
+
+    margin-bottom:8px;
+
+    text-align:left;
+
+}
+
+.location-heading p{
+
+    color:var(--text-light);
+
+}
+
+.map-frame{
+
+    overflow:hidden;
+
+    min-height:420px;
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+}
+
+.map-frame iframe{
+
+    display:block;
+
+    width:100%;
+
+    height:420px;
+
+    border:0;
+
+}
+
+@media(max-width:700px){
+
+    .location-heading{
+
+        align-items:flex-start;
+
+        flex-direction:column;
+
+    }
+
+    .map-frame,
+    .map-frame iframe{
+
+        min-height:340px;
+
+        height:340px;
 
     }
 

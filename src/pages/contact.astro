@@ -1,5 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import { siteConfig } from "../config/site";
 ---
 
 <MainLayout title="Contact CACO Steel | Request a Steel Quote"
@@ -30,7 +31,16 @@ import MainLayout from "../layouts/MainLayout.astro";
 
                 <div class="contact-item">
                     <h3>📍 Location</h3>
-                    <p>Antalya, Türkiye</p>
+                    <address>{siteConfig.office.displayAddress}</address>
+                    <a
+                        class="map-text-link"
+                        href={siteConfig.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps ↗
+                    </a>
+                    <p class="appointment-note">Business meetings are available by prior appointment only.</p>
                 </div>
 
                 <div class="contact-item">
@@ -69,6 +79,37 @@ import MainLayout from "../layouts/MainLayout.astro";
 
     </div>
 
+</section>
+
+<section class="location-section" aria-labelledby="office-location-title">
+    <div class="container">
+        <div class="location-heading">
+            <div>
+                <span class="section-tag">OUR LOCATION</span>
+                <h2 id="office-location-title">Antalya Office</h2>
+                <p>{siteConfig.office.displayAddress}</p>
+            </div>
+
+            <a
+                class="btn-primary"
+                href={siteConfig.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Get Directions
+            </a>
+        </div>
+
+        <div class="map-frame">
+            <iframe
+                title="CACO Steel Antalya office location on Google Maps"
+                src={siteConfig.googleMapsEmbedUrl}
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+            ></iframe>
+        </div>
+    </div>
 </section>
 
 </MainLayout>

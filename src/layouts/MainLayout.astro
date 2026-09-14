@@ -2,15 +2,69 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { siteConfig } from "../config/site";
 
 export interface Props { title: string; description: string; image?: string; noindex?: boolean; }
-const { title, description, image = "/images/caco-steel-social.jpg", noindex = false } = Astro.props;
+const { title, description, image = siteConfig.socialImagePath, noindex = false } = Astro.props;
 const site = Astro.site ?? new URL("https://www.cacosteel.com");
 const canonicalUrl = new URL(Astro.url.pathname, site);
 const socialImageUrl = new URL(image, site);
-const organizationSchema = {"@context":"https://schema.org","@type":"Organization","@id":`${site.href}#organization`,name:"CACO Steel",url:site.href,logo:new URL("/images/logo.png",site).href,email:"info@cacosteel.com",description:"International steel export company based in Antalya, Türkiye, supplying Turkish steel products and export solutions to global markets.",address:{"@type":"PostalAddress",addressLocality:"Antalya",addressCountry:"TR"},areaServed:"Worldwide"};
-const websiteSchema = {"@context":"https://schema.org","@type":"WebSite","@id":`${site.href}#website`,url:site.href,name:"CACO Steel",publisher:{"@id":`${site.href}#organization`},inLanguage:"en"};
-const webpageSchema = {"@context":"https://schema.org","@type":"WebPage","@id":`${canonicalUrl.href}#webpage`,url:canonicalUrl.href,name:title,description,isPartOf:{"@id":`${site.href}#website`},about:{"@id":`${site.href}#organization`},inLanguage:"en"};
+const logoUrl = new URL(siteConfig.logoPath, site).href;
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${site.href}#organization`,
+  name: siteConfig.name,
+  alternateName: siteConfig.alternateName,
+  url: site.href,
+  logo: {
+    "@type": "ImageObject",
+    url: logoUrl,
+    contentUrl: logoUrl,
+    width: 8100,
+    height: 8100,
+  },
+  image: socialImageUrl.href,
+  email: siteConfig.email,
+  description: "International steel export company based in Antalya, Türkiye, supplying Turkish steel products and export solutions to global markets.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: siteConfig.office.streetAddress,
+    postalCode: siteConfig.office.postalCode,
+    addressLocality: siteConfig.office.addressLocality,
+    addressRegion: siteConfig.office.addressRegion,
+    addressCountry: siteConfig.office.addressCountry,
+  },
+  location: {
+    "@type": "Place",
+    name: "CACO Steel Antalya Office",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.office.streetAddress,
+      postalCode: siteConfig.office.postalCode,
+      addressLocality: siteConfig.office.addressLocality,
+      addressRegion: siteConfig.office.addressRegion,
+      addressCountry: siteConfig.office.addressCountry,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: siteConfig.office.latitude,
+      longitude: siteConfig.office.longitude,
+    },
+    hasMap: siteConfig.googleMapsUrl,
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: siteConfig.email,
+    contactType: "sales",
+    availableLanguage: ["English", "Turkish"],
+    areaServed: "Worldwide",
+  },
+  sameAs: siteConfig.socialProfiles,
+  areaServed: "Worldwide",
+};
+const websiteSchema = {"@context":"https://schema.org","@type":"WebSite","@id":`${site.href}#website`,url:site.href,name:siteConfig.name,alternateName:siteConfig.alternateName,publisher:{"@id":`${site.href}#organization`},inLanguage:"en"};
+const webpageSchema = {"@context":"https://schema.org","@type":"WebPage","@id":`${canonicalUrl.href}#webpage`,url:canonicalUrl.href,name:title,description,isPartOf:{"@id":`${site.href}#website`},about:{"@id":`${site.href}#organization`},primaryImageOfPage:socialImageUrl.href,inLanguage:"en"};
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -20,7 +74,10 @@ const webpageSchema = {"@context":"https://schema.org","@type":"WebPage","@id":`
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
+  <meta name="theme-color" content="#0B1F3A" />
   <link rel="canonical" href={canonicalUrl} />
+  <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico" />
+  <link rel="shortcut icon" href="/favicon.ico" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CACO Steel" />
   <meta property="og:title" content={title} />
