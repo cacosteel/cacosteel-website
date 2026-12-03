@@ -1,58 +1,230 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+const categories = [
+  [
+    "Flat Steel",
+    "Hot Rolled, Cold Rolled, Galvanized, PPGI, PPGL and Tinplate products.",
+    "/products/flat-steel/",
+    "View products and sizes"
+  ],
+  [
+    "Long Steel",
+    "Rebars, wire rod, beams, channels, angles and structural sections."
+  ],
+  [
+    "Steel Tubes",
+    "Standard, special, automotive and solar steel tubes and profiles.",
+    "/products/steel-tubes/",
+    "View categories and capabilities"
+  ],
+  [
+    "Fasteners",
+    "Bolts, nuts, washers, threaded rods and industrial fasteners."
+  ],
+  [
+    "Renewable Energy",
+    "Steel structures and components for solar and wind energy projects."
+  ]
+];
 ---
 
 <MainLayout title="Steel Products from Türkiye | CACO Steel"
   description="Explore Turkish flat steel, long steel, tubes, fasteners and renewable-energy steel supplied by CACO Steel for international projects and industries.">
 
-<section class="page-hero">
-    <div class="container">
-        <h1>Steel Products</h1>
-
-        <p>
-            We supply high-quality Turkish steel products for construction,
-            infrastructure, manufacturing and renewable energy projects.
-        </p>
-    </div>
-</section>
-
-<section class="products">
-
-    <div class="container">
-
-        <div class="product-grid">
-
-            <a href="/products/flat-steel/" class="product-card product-card-link">
-                <h3>Flat Steel</h3>
-                <p>Hot Rolled, Cold Rolled, Galvanized, PPGI, PPGL and Tinplate products.</p>
-                <span class="product-card-action">View products and sizes <span aria-hidden="true">→</span></span>
-            </a>
-
-            <div class="product-card">
-                <h3>Long Steel</h3>
-                <p>Rebars, wire rod, beams, channels, angles and structural sections.</p>
+<main>
+    <section class="flat-hero">
+        <div class="container flat-hero-grid">
+            <div class="flat-hero-content">
+                <h1>Steel Products</h1>
+                <p>We supply high-quality Turkish steel products for construction, infrastructure, manufacturing and renewable energy projects.</p>
+                <div class="hero-actions">
+                    <a href="/contact/" class="btn-primary">Request a Quote</a>
+                    <a href="#product-categories" class="text-link">View product categories <span aria-hidden="true">↓</span></a>
+                </div>
             </div>
-
-            <a href="/products/steel-tubes/" class="product-card product-card-link">
-                <h3>Steel Tubes</h3>
-                <p>Standard, special, automotive and solar steel tubes and profiles.</p>
-                <span class="product-card-action">View categories and capabilities <span aria-hidden="true">→</span></span>
-            </a>
-
-            <div class="product-card">
-                <h3>Fasteners</h3>
-                <p>Bolts, nuts, washers, threaded rods and industrial fasteners.</p>
+            <div class="flat-hero-media">
+                <img src="/images/home/flatsteelbanner.png" alt="Flat steel coils in a processing facility" fetchpriority="high" />
             </div>
-
-            <div class="product-card">
-                <h3>Renewable Energy</h3>
-                <p>Steel structures and components for solar and wind energy projects.</p>
-            </div>
-
         </div>
-
-    </div>
-
-</section>
-
+    </section>
+    <section class="family-section" id="product-categories">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Product Categories</h2>
+            </div>
+            <div class="family-grid">
+                {categories.map(([name, description, href, linkLabel]) => (
+                    <article class="family-card">
+                        <h3>{name}</h3>
+                        <p>{description}</p>
+                        {href && <a class="text-link" href={href}>{linkLabel} <span aria-hidden="true">→</span></a>}
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+</main>
 </MainLayout>
+
+<style>
+
+    .flat-hero {
+        padding: 78px 0 90px;
+        background: linear-gradient(145deg, #f5f9fc 0%, #ffffff 55%, #eaf4fb 100%);
+        overflow: hidden;
+    }
+
+    .flat-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(520px, 1.1fr);
+        gap: 64px;
+        align-items: center;
+    }
+
+    .text-link:hover { color: var(--primary); }
+
+    .flat-hero h1 {
+        max-width: 650px;
+        margin: 0 0 26px;
+        color: var(--secondary);
+        font-size: clamp(42px, 5vw, 68px);
+        line-height: 1.06;
+        letter-spacing: -2px;
+    }
+
+    .flat-hero-content > p {
+        max-width: 650px;
+        color: #526173;
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        margin-top: 38px;
+    }
+
+    .text-link {
+        color: var(--secondary);
+        font-weight: 700;
+    }
+
+    .flat-hero-media {
+        position: relative;
+        padding-bottom: 62px;
+    }
+
+    .flat-hero-media img {
+        display: block;
+        width: 100%;
+        min-height: 420px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 24px 60px rgba(11, 31, 58, 0.18);
+    }
+
+    .family-section,
+    .range-section,
+    .coated-section,
+    .processing-section {
+        padding: 105px 0;
+    }
+
+    .section-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(340px, 0.75fr);
+        gap: 70px;
+        align-items: end;
+        margin-bottom: 48px;
+    }
+
+    .section-heading h2,
+    .coated-content h2,
+    .processing-grid h2,
+    .flat-cta h2 {
+        margin: 0;
+        color: var(--secondary);
+        font-size: clamp(34px, 4vw, 48px);
+        text-align: left;
+    }
+
+    .section-heading p,
+    .coated-content > p,
+    .processing-grid p {
+        color: var(--text-light);
+        font-size: 17px;
+    }
+
+    .family-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+    }
+
+    .family-card {
+        padding: 30px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .family-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(245, 130, 32, 0.45);
+        box-shadow: 0 18px 45px rgba(11, 31, 58, 0.09);
+    }
+
+    .family-code {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        height: 30px;
+        padding: 0 10px;
+        background: #fff1e6;
+        border-radius: 6px;
+        color: var(--primary-hover);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .family-card h3 {
+        margin: 22px 0 12px;
+        color: var(--secondary);
+        font-size: 22px;
+    }
+
+    .family-card p {
+        margin: 0;
+        color: var(--text-light);
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+
+    .flat-hero-media { padding-bottom: 0; }
+    #product-categories { scroll-margin-top: 120px; }
+    .family-card h3 { margin-top: 0; }
+    .family-card .text-link { display: inline-block; margin-top: 18px; }
+
+    @media (max-width: 1050px) {
+        .flat-hero-grid { grid-template-columns: 1fr; gap: 48px; }
+        .flat-hero-media img { min-height: 360px; }
+    }
+
+    @media (max-width: 800px) {
+        .flat-hero, .family-section { padding: 78px 0; }
+        .section-heading, .family-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+        .flat-hero h1 { font-size: 40px; letter-spacing: -1px; }
+        .hero-actions { align-items: flex-start; flex-direction: column; }
+        .flat-hero-media img { min-height: 280px; }
+        .family-card { padding: 25px; }
+    }
+</style>
